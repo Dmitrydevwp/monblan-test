@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="monblanproject — a test assignment. A photo feed page with grid and list views, date filtering, and load more functionality.">
+  <title>monblanproject</title>
+  <link rel="preload" href="images/bg-image-top-left.svg" as="image" fetchpriority="high">
+  <link rel="preload" href="fonts/Roboto-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Roboto-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="node_modules/flatpickr/dist/flatpickr.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" href="styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript>
+    <link rel="stylesheet" href="node_modules/flatpickr/dist/flatpickr.min.css">
+    <link rel="stylesheet" href="styles.css">
+  </noscript>
+</head>
+<body>
+
+  <div class="blob blob--tl"></div>
+  <div class="blob blob--br"></div>
+
+  <header class="profile-bar">
+    <div class="profile-bar__inner">
+      <div class="profile-bar__logo">
+        <img src="images/logo-monblan.svg" alt="Monblan" width="140" height="140">
+      </div>
+      <div class="profile-bar__body">
+        <div class="profile-bar__title-row">
+          <span class="brand-name">Monblanproject</span>
+          <span class="start-badge">Start on 17-02-2016</span>
+        </div>
+        <div class="profile-bar__stats">
+          <span class="profile-bar__stats-post"><strong>870</strong> posts</span>
+          <span class="profile-bar__stats-followers"><strong>11,787</strong> followers</span>
+          <span class="profile-bar__stats-following"><strong>112</strong> following</span>
+        </div>
+        <div class="date-row">
+          <span class="date-row__label">Date</span>
+          <div class="dp-wrap">
+            <input id="date-from" type="text" class="dp-input" placeholder="from" readonly>
+            <button class="dp-btn dp-btn--clear" id="clear-from" tabindex="-1" aria-label="Clear start date">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M17.6569 16.2426L13.4142 12L17.6569 7.75736L16.2426 6.34315L12 10.5858L7.75736 6.34315L6.34315 7.75736L10.5858 12L6.34315 16.2426L7.75736 17.6569L12 13.4142L16.2426 17.6569L17.6569 16.2426Z" fill="#5F5F5F"/>
+              </svg>
+            </button>
+            <button class="dp-btn dp-btn--cal" id="open-from" tabindex="-1" aria-label="Pick start date">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M7 11H9V13H7V11ZM7 15H9V17H7V15ZM11 11H13V13H11V11ZM11 15H13V17H11V15ZM15 11H17V13H15V11ZM15 15H17V17H15V15Z" fill="#5F5F5F"/>
+              <path d="M5 22H19C20.103 22 21 21.103 21 20V6C21 4.897 20.103 4 19 4H17V2H15V4H9V2H7V4H5C3.897 4 3 4.897 3 6V20C3 21.103 3.897 22 5 22ZM19 8L19.001 20H5V8H19Z" fill="#5F5F5F"/>
+              </svg>
+            </button>
+          </div>
+          <div class="dp-wrap">
+            <input id="date-to" type="text" class="dp-input" placeholder="to" readonly>
+            <button class="dp-btn dp-btn--clear" id="clear-to" tabindex="-1" aria-label="Clear end date">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M17.6569 16.2426L13.4142 12L17.6569 7.75736L16.2426 6.34315L12 10.5858L7.75736 6.34315L6.34315 7.75736L10.5858 12L6.34315 16.2426L7.75736 17.6569L12 13.4142L16.2426 17.6569L17.6569 16.2426Z" fill="#5F5F5F"/>
+              </svg>
+            </button>
+            <button class="dp-btn dp-btn--cal" id="open-to" tabindex="-1" aria-label="Pick end date">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M7 11H9V13H7V11ZM7 15H9V17H7V15ZM11 11H13V13H11V11ZM11 15H13V17H11V15ZM15 11H17V13H15V11ZM15 15H17V17H15V15Z" fill="#5F5F5F"/>
+              <path d="M5 22H19C20.103 22 21 21.103 21 20V6C21 4.897 20.103 4 19 4H17V2H15V4H9V2H7V4H5C3.897 4 3 4.897 3 6V20C3 21.103 3.897 22 5 22ZM19 8L19.001 20H5V8H19Z" fill="#5F5F5F"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="page-wrap">
+
+    <div class="posts-section">
+      <div class="view-switcher">
+        <button class="vs-btn" data-view="grid" title="Grid view" aria-label="Grid view">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="6" height="6" fill="currentColor"/>
+            <rect x="8" width="6" height="6" fill="currentColor"/>
+            <rect x="16" width="6" height="6" fill="currentColor"/>
+            <rect y="8" width="6" height="6" fill="currentColor"/>
+            <rect y="16" width="6" height="6" fill="currentColor"/>
+            <rect x="8" y="8" width="6" height="6" fill="currentColor"/>
+            <rect x="8" y="16" width="6" height="6" fill="currentColor"/>
+            <rect x="16" y="8" width="6" height="6" fill="currentColor"/>
+            <rect x="16" y="16" width="6" height="6" fill="currentColor"/>
+          </svg>
+        </button>
+        <button class="vs-btn vs-btn--active" data-view="list" title="List view" aria-label="List view">
+          <svg width="24" height="22" viewBox="0 0 24 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="6" height="6" fill="currentColor"/>
+            <rect y="8" width="6" height="6" fill="currentColor"/>
+            <rect y="16" width="6" height="6" fill="currentColor"/>
+            <rect x="9" y="10" width="15" height="2" fill="currentColor"/>
+            <rect x="9" y="18" width="15" height="2" fill="currentColor"/>
+            <rect x="9" y="2" width="15" height="2" fill="currentColor"/>
+          </svg>
+        </button>
+      </div>
+      <div class="posts-list" id="postsList"></div>
+    </div>
+
+    <div class="load-more-wrap">
+      <button class="load-more-btn" id="loadMore">LOAD MORE</button>
+    </div>
+
+  </div>
+
+  <script src="node_modules/flatpickr/dist/flatpickr.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
